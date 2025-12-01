@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login - FabricHeaven</title>
+<style>
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f4ede9 0%, #c0a18f 100%);
+    color: #3e2f25;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  /* Login Form */
+  .login-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 300px;
+  }
+  .login-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #6d4c41;
+  }
+  .login-container input {
+    width: 100%;
+    padding: 0.6rem;
+    margin-bottom: 1rem;
+    border: 1px solid #d1b89d;
+    border-radius: 5px;
+    font-size: 1rem;
+  }
+  .login-container button {
+    width: 100%;
+    padding: 0.6rem;
+    background: #8a6642;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  .login-container button:hover {
+    background: #b06a26;
+  }
+  .login-container .register-link {
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .login-container .register-link a {
+    color: #8a6642;
+    text-decoration: none;
+  }
+  .login-container .register-link a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="login-container">
+  <h2>Login to FabricHeaven</h2>
+  <form id="login-form">
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+    
+    <button type="submit">Login</button>
+  </form>
+  <div class="register-link">
+    <p>Don't have an account? <a href="#">Register here</a></p>
+  </div>
+</div>
+<script>
+  document.getElementById('login-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+     
+    // Simple validation check
+    if (email && password) {
+      // Display success alert
+      alert('Login successful! Welcome to FabricHaven.');
+      // Redirect to 1.html after successful login
+      window.location.href = '1.html';
+    } else {
+      alert('Please fill in both fields.');
+    }
+  });
+</script>
+</body>
+</html>

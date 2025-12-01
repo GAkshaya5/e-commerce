@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FabricHeaven - Finest Textile & Fabrics Online</title>
+  <style>
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f4ede9 0%, #c0a18f 100%);
+      color: #3e2f25;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #6b4c3b;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 8px rgba(107,76,59,0.4);
+      position: relative;
+    }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-family: 'Georgia', serif;
+      text-shadow: 1px 1px 3px #3e2f25b0;
+      cursor: default;
+    }
+    .search-bar {
+      flex: 1 1 350px;
+      margin: 0 1rem;
+      position: relative;
+      box-shadow: 0 2px 12px rgb(107 76 59 / 0.2);
+      border-radius: 30px;
+      overflow: hidden;
+      max-width: 400px;
+    }
+    .search-bar input {
+      width: 100%;
+      padding: 0.6rem 2.8rem 0.6rem 1.2rem;
+      font-size: 1rem;
+      border: none;
+      outline: none;
+      border-radius: 30px;
+    }
+    .search-bar button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #b7835a;
+      border: none;
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      box-shadow: 0 2px 6px #8e6646;
+      transition: background-color 0.3s;
+    }
+    .search-bar button:hover {
+      background: #8e6646;
+    }
+    .cart-icon {
+      font-size: 1.7rem;
+      cursor: pointer;
+      position: absolute;
+      right: 2rem;
+      top: 1.2rem;
+      transition: transform 0.3s cubic-bezier(.6,.07,.1,.99);
+    }
+    .cart-icon:hover {
+      transform: scale(1.1);
+    }
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background: #d84315;
+      color: white;
+      font-size: 0.7rem;
+      padding: 3px 6px;
+      border-radius: 50%;
+      font-weight: 800;
+      box-shadow: 0 0 4px #ff7043;
+    }
+    nav {
+      background: #d1b89d;
+      display: flex;
+      justify-content: center;
+      padding: 0.7rem 0;
+      flex-wrap: wrap;
+      box-shadow: inset 0 -2px 6px #b07857;
+      position: relative;
+      z-index: 100;
+    }
+    nav a {
+      text-decoration: none;
+      color: #4a3021;
+      font-weight: 700;
+      margin: 0 1.5rem;
+      padding: 6px 0;
+      font-size: 1.1rem;
+      transition: color 0.3s, border-bottom 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+    nav a:hover, nav a:focus {
+      color: #873c11;
+      border-bottom: 3px solid #873c11;
+    }
+    main {
+      flex: 1;
+      padding: 2.5rem 2rem 4rem;
+      max-width: 1250px;
+      margin: 0 auto;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: #fff8f1;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(107,76,59,0.15);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(.6,.07,.1,.99);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgb(107,76,59 / 0.33);
+    }
+    .product-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 4px solid #b77241;
+      transition: transform 0.35s ease;
+    }
+    .product-card:hover .product-image {
+      transform: scale(1.1);
+    }
+    .product-info {
+      padding: 1rem 1rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: #6d4c41;
+      flex-grow: 1;
+      cursor: pointer;
+    }
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #b04a0d;
+      margin-bottom: 1rem;
+      text-shadow: 0 1px 2px #f7ede2;
+    }
+    .add-to-cart-btn {
+      background: linear-gradient(120deg, #8a6642, #b06a26);
+      color: white;
+      font-weight: 700;
+      padding: 0.6rem 0;
+      border: none;
+      border-radius: 26px;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px #9c6b3b88;
+      transition: background 0.3s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .add-to-cart-btn:hover {
+      background: linear-gradient(120deg, #b06a26, #d24e0c);
+      box-shadow: 0 4px 14px #d24e0caa;
+    }
+    .add-to-cart-btn svg {
+      fill: white;
+      width: 18px;
+      height: 18px;
+    }
+    .cart-empty {
+      color: #7a5c48;
+      text-align: center;
+      margin: 2.5rem 0;
+      font-size: 1.1rem;
+    }
+    #toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      background: #8e6a45;
+      color: white;
+      padding: 0.9rem 1.5rem;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px #8e6a4533;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 10000;
+    }
+    #toast.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    footer {
+      background: #6b4c3b;
+      color: #f0e6dc;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+      box-shadow: inset 0 8px 12px rgba(0,0,0,0.2);
+    }
+    footer .social-links a {
+      color: #e1d4c8;
+      margin: 0 1.2rem;
+      font-size: 1.7rem;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+    footer .social-links a:hover {
+      color: #d8620a;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">FabricHeaven</div>
+    <div class="search-bar" style="margin: 0 auto; flex: none;">
+      <input type="text" id="search-input" placeholder="Search fabrics, colors, patterns..." />
+      <button type="button"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="cart-icon" id="cart-icon">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;">
+        <path d="M7 18c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zm10 0c-1.104 0-2 .896-2 2s.896 2 2 2 2-.896 2-2-.896-2-2-2zM7.25 14h9.331c1.224 0 2.354-.7 2.812-1.782l2.809-6.118-1.971-1.405-2.49 5.427H7.25V14zM3 4H1v2h2l3.6 7.59-1.35 2.45-1.15-.99c-.14-.12-.3-.19-.55-.23V4zm17 14a2 2 0 11-4 0 2 2 0 014 0z" fill="#fff"/>
+      </svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </header>
+  <!-- Main Content -->
+  <main>
+    <div id="product-grid" class="product-grid"></div>
+    <!-- Cart Items Section -->
+    <div id="cart-items-section" style="max-width:500px;margin:2rem auto 0;display:none;">
+      <h2 style="color:#6d4c3b;text-align:center;">Your Cart</h2>
+      <div id="cart-items-list"></div>
+    </div>
+    <button id="checkout-btn" class="add-to-cart-btn" style="margin:2rem auto 0;display:block;">Place Order</button>
+  </main>
+  <!-- Toast Notification -->
+  <div id="toast">Item added to cart!</div>
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-pinterest-p"></i></a>
+    </div>
+    <p>&copy; 2023 FabricHeaven. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        title: "Geometric Design - Orange red",
+        price: 12.99,
+        image: "7.jpg",
+        description: "Soft and breathable organic cotton fabric, perfect for eco-conscious projects and apparel."
+      },
+      {
+        id: 2,
+        title: "Organic Cotton Fabric - Yellow",
+        price: 19.49,
+        image: "2.jpg",
+        description: "Warm and durable wool blend, ideal for coats, scarves and cold weather clothing."
+      },
+      {
+        id: 3,
+        title: "Vintage Floral Printed Cotton - Red",
+        price: 14.29,
+        image: "4.jpg",
+        description: "Charming vintage floral prints on soft cotton fabric for quilting, dresses or crafts."
+      },
+      {
+        id: 4,
+        title: "Organic Cotton Fabric - Yellow",
+        price: 24.99,
+        image: "3.jpg",
+        description: "Luxurious silk satin in rich burgundy, perfect for evening wear and special occasion garments."
+      },
+      {
+        id: 5,
+        title: "Geometric Design - Red",
+        price: 17.99,
+        image: "5.jpg",
+        description: "Breathable and strong linen fabric, great for summer clothing and home decor."
+      },
+      {
+        id: 7,
+        title: "Organic Cotton Fabric - Blue",
+        price: 18.00,
+        image: "1.jpg",
+        description: "Set of 2 stylish cushion covers to brighten up your living space."
+      },
+      {
+        id: 8,
+        title: "Organic Cotton Fabric - Orange",
+        price: 29.99,
+        image: "8.jpg",
+        description: "Beautifully crafted macrame wall hanging for a boho touch to your home."
+      },
+      {
+        id: 9,
+        title: "All multicolor",
+        price: 47.75,
+        image: "9.jpg",
+        description: "Durable denim fabric, ideal for jeans, jackets, and bags."
+      }
+    ];
+    const cart = [];
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      const img = document.createElement('img');
+      img.className = 'product-image';
+      img.alt = product.title;
+      img.src = product.image;
+
+      const info = document.createElement('div');
+      info.className = 'product-info';
+
+      const title = document.createElement('div');
+      title.className = 'product-title';
+      title.textContent = product.title;
+
+      const price = document.createElement('div');
+      price.className = 'product-price';
+      price.textContent = '$' + product.price.toFixed(2);
+
+      const btn = document.createElement('button');
+      btn.className = 'add-to-cart-btn';
+      btn.innerHTML = 'Add to Cart';
+      btn.onclick = () => {
+        cart.push(product);
+        updateCartCount();
+        showToast(`Added "${product.title}" to your cart!`);
+        renderCartItems();
+      };
+      info.appendChild(title);
+      info.appendChild(price);
+      info.appendChild(btn);
+      card.appendChild(img);
+      card.appendChild(info);
+      return card;
+    }
+    function renderProducts(list = products) {
+      const productGrid = document.getElementById('product-grid');
+      productGrid.innerHTML = '';
+      if (list.length === 0) {
+        productGrid.innerHTML = `<div class="cart-empty">No products found.</div>`;
+        return;
+      }
+      list.forEach(product => {
+        const card = createProductCard(product);
+        productGrid.appendChild(card);
+      });
+    }
+    // Search functionality
+    document.getElementById('search-input').addEventListener('input', function() {
+      const query = this.value.trim().toLowerCase();
+      const filtered = products.filter(product =>
+        product.title.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query)
+      );
+      renderProducts(filtered);
+    });
+    // Cart count update
+    function updateCartCount() {
+      const countElem = document.getElementById('cart-count');
+      if (countElem) countElem.textContent = cart.length;
+    }
+    // Toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+    // Render cart items below products
+    function renderCartItems() {
+      const section = document.getElementById('cart-items-section');
+      const list = document.getElementById('cart-items-list');
+      if (cart.length === 0) {
+        section.style.display = 'none';
+        list.innerHTML = '';
+        return;
+      }
+      section.style.display = 'block';
+      let total = 0;
+      list.innerHTML = cart.map(item => {
+        total += item.price;
+        return `
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid #e0c9b0;">
+            <img src="${item.image}" alt="${item.title}" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">
+            <div style="flex:1;">
+              <div style="font-weight:700;color:#6d4c41;">${item.title}</div>
+              <div style="font-size:0.95rem;color:#7a5c48;">${item.description}</div>
+              <div style="font-size:1rem;color:#b04a0d;font-weight:800;">$${item.price.toFixed(2)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      list.innerHTML += `<div style="text-align:right;font-weight:900;color:#ad4b1f;font-size:1.1rem;margin-top:1rem;">Total: $${total.toFixed(2)}</div>`;
+    }
+    // Checkout button logic
+    document.getElementById('checkout-btn').onclick = function() {
+      if (cart.length === 0) {
+        showToast('Your cart is empty.');
+        return;
+      }
+      // Show popup first
+      alert('Please check your mail for order confirmation and details.');
+      alert('Your order has been successfully ordered and it will be delivered soon.');
+      // Then show thank you page
+      document.body.innerHTML = `
+        <div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#f4ede9 0%,#c0a18f 100%);">
+          <h1 style="color:#6b4c3b;font-size:2.2rem;margin-bottom:1.2rem;">Thank you for shopping and visit again!</h1>
+          <div style="font-size:4rem;">😊</div>
+        </div>
+      `;
+      cart.length = 0;
+    };
+    // Initial render
+    renderProducts();
+    updateCartCount();
+    renderCartItems();
+  </script>
+</body>
+</html>
